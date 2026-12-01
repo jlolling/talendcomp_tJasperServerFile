@@ -4,11 +4,13 @@ import static org.junit.Assert.assertEquals;
 import static org.junit.Assert.assertTrue;
 
 import java.io.File;
+import java.net.InetSocketAddress;
+import java.net.Socket;
 
-import org.apache.log4j.BasicConfigurator;
-import org.apache.log4j.Level;
-import org.apache.log4j.Logger;
+import org.apache.logging.log4j.Level;
+import org.apache.logging.log4j.core.config.Configurator;
 import org.junit.AfterClass;
+import org.junit.Assume;
 import org.junit.BeforeClass;
 import org.junit.FixMethodOrder;
 import org.junit.Test;
@@ -21,10 +23,25 @@ public class TestRepositoryClient {
 	
 	private static RepositoryClient rc = null;
 	
+	/**
+	 * The tests need a JasperReports Server at localhost:8080 with the sample data.
+	 * Without a running server they are skipped.
+	 */
+	private static void assumeServerRunning() {
+		boolean running = false;
+		try (Socket socket = new Socket()) {
+			socket.connect(new InetSocketAddress("localhost", 8080), 1000);
+			running = true;
+		} catch (Exception e) {
+			running = false;
+		}
+		Assume.assumeTrue("JasperReports Server is not running at localhost:8080", running);
+	}
+
 	@BeforeClass
 	public static void test01Connect() throws Exception {
-		BasicConfigurator.configure();
-		Logger.getRootLogger().setLevel(Level.DEBUG);
+		assumeServerRunning();
+		Configurator.setRootLevel(Level.DEBUG);
 		System.out.println("Connect to server...");
 		rc = new RepositoryClient();
 		rc.setTimeout(10000);
@@ -39,8 +56,10 @@ public class TestRepositoryClient {
 	
 	@AfterClass
 	public static void close() throws Exception {
-		System.out.println("Close client...");
-		rc.close();
+		if (rc != null) {
+			System.out.println("Close client...");
+			rc.close();
+		}
 	}
 	
 	@Test
