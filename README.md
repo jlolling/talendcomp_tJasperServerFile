@@ -22,3 +22,6 @@ tJasperServerFileList - List files in the repository
 tJasperServerClose - Close the explicit connection created by tJasperServer component
 
 ![Roundtrip job](https://github.com/jlolling/talendcomp_tJasperServerFile/blob/master/doc/tJasperServer_scenario_roundtrip_new.png)
+
+## Compatibility
+The components work with Talend Studio and with [Talaxie](https://talaxie.github.io/) ([talaxie.deilink.fr](https://talaxie.deilink.fr)), the open source alternative to Talend Studio.
