@@ -100,7 +100,7 @@ public class TestRepositoryClient {
 
 	@Test
 	public void test061UploadContentResource() throws Exception {
-		String filePath = "/Data/Talend/testdata/jasper/barcode_test.pdf";
+		String filePath = "/Users/jlolling/development/testdata/jasper/barcode_test.pdf";
 		String description = "Upload Test time: " + System.currentTimeMillis();
 		String targetFolderId = "/ContentFiles/pdf";
 		JsonNode json = rc.upload(filePath, targetFolderId, description);
@@ -110,7 +110,7 @@ public class TestRepositoryClient {
 
 	@Test
 	public void test063UploadContentResourceWithRenamedId() throws Exception {
-		String filePath = "/Data/Talend/testdata/jasper/barcode_test#1.pdf";
+		String filePath = "/Users/jlolling/development/testdata/jasper/barcode_test#1.pdf";
 		String description = "Upload Test time: " + System.currentTimeMillis();
 		String targetFolderId = "/ContentFiles/pdf";
 		JsonNode json = rc.upload(filePath, targetFolderId, description);
@@ -121,7 +121,7 @@ public class TestRepositoryClient {
 
 	@Test
 	public void test062UploadResourceFile() throws Exception {
-		String filePath = "/Data/Talend/testdata/jasper/barcode_test.jrxml";
+		String filePath = "/Users/jlolling/development/testdata/jasper/barcode_test.jrxml";
 		String description = "Upload Test time: " + System.currentTimeMillis();
 		String targetFolderId = "/ContentFiles/pdf";
 		JsonNode json = rc.upload(filePath, targetFolderId, description);
