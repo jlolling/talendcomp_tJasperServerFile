@@ -64,7 +64,7 @@ public class TestRepositoryClient {
 	
 	@Test
 	public void test02DownloadFile() throws Exception {
-		String localDir = "/var/testdata/jasper/download_test/";
+		String localDir = "/Users/jlolling/development/testdata/jasper/download_test/";
 		String jasperFileName = "overrides_custom.css";
 		File f = rc.download("/themes/default/" + jasperFileName, localDir, null, true, true);
 		System.out.println("Received file: " + f.getAbsolutePath());
